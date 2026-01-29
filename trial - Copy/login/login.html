@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Login</title>
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-brand">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="12" fill="url(#gradient)"/>
+                        <path d="M16 24C16 19.58 19.58 16 24 16C28.42 16 32 19.58 32 24C32 28.42 28.42 32 24 32C19.58 32 16 28.42 16 24Z" fill="white" opacity="0.2"/>
+                        <path d="M24 20V28M20 24H28" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="48" y2="48">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="brand-title">Smart Parking</h1>
+                <p class="brand-subtitle">Professional Parking Management System</p>
+                <div class="brand-features">
+                    <div class="feature-item"><span class="feature-icon">✓</span><span>Real-time Availability</span></div>
+                    <div class="feature-item"><span class="feature-icon">✓</span><span>Easy Reservations</span></div>
+                    <div class="feature-item"><span class="feature-icon">✓</span><span>Secure Access</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-form-section">
+            <div class="form-wrapper">
+                <h2 class="form-title">Welcome Back</h2>
+                <p class="form-subtitle">Sign in to your account</p>
+
+                <div class="role-tabs">
+                    <button class="role-tab active" data-role="driver">
+                        <span class="role-icon">🚗</span><span>Driver</span>
+                    </button>
+                    <button class="role-tab" data-role="manager">
+                        <span class="role-icon">👔</span><span>Manager</span>
+                    </button>
+                    <button class="role-tab" data-role="admin">
+                        <span class="role-icon">⚙️</span><span>Admin</span>
+                    </button>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <span class="toggle-icon">👁</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-checkbox">
+                        <input type="checkbox" id="remember" class="checkbox-input">
+                        <label for="remember" class="checkbox-label">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn-login">Sign In</button>
+                </form>
+
+                <div class="form-footer">
+                    <a href="../guest/guest-landing.html" class="footer-link">Back to Home</a>
+                    <span class="footer-divider">•</span>
+                    <a href="#" class="footer-link">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const roleTabs = document.querySelectorAll('.role-tab');
+            const loginForm = document.getElementById('loginForm');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const passwordInput = document.getElementById('password');
+            let selectedRole = 'driver'; // Default role
+
+            // 1. Switch Active Tab
+            roleTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    roleTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    selectedRole = tab.getAttribute('data-role');
+                });
+            });
+
+            // 2. Toggle Password View
+            passwordToggle.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+            });
+
+            // 3. Handle Redirects on Submit
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (selectedRole === 'admin') {
+                    window.location.href = '../admin/index.html';
+                } else if (selectedRole === 'manager') {
+                    window.location.href = '../parking-manager/manager-dashboard.html';
+                } else {
+                    window.location.href = '../driver/driver-dashboard.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

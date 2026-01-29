@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Add New Location</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+        }
+
+        /* Header Styling (Matches your Admin/Manager Header) */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Form Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-card h2 {
+            font-size: 28px;
+            color: #1a237e;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        /* Form Grid Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .save-btn {
+            background-color: #2e7d32; /* Green */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            flex: 2;
+            text-transform: uppercase;
+        }
+
+        .cancel-btn {
+            background-color: #757575;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            flex: 1;
+            text-transform: uppercase;
+        }
+
+        .save-btn:hover { background-color: #1b5e20; }
+        .cancel-btn:hover { background-color: #616161; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Smart Parking Admin</div>
+            <nav class="nav-menu">
+                <a href="index.html">Dashboard</a>
+                <a href="index.html#locations">Locations</a>
+                <a href="index.html#managers">Managers</a>
+                <a href="index.html#reports">Reports</a>
+            </nav>
+            <button class="logout-btn" onclick="window.location.href='../guest/guest-landing.html'">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <h2>Add New Parking Location</h2>
+            
+            <form id="addLocationForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="locName">Parking Lot Name</label>
+                        <input type="text" id="locName" placeholder="e.g. East Side Plaza" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Full Address</label>
+                        <input type="text" id="address" placeholder="123 Street, City, State" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Total Capacity (Slots)</label>
+                        <input type="number" id="capacity" placeholder="500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zones">Number of Zones</label>
+                        <select id="zones">
+                            <option value="1">1 Zone</option>
+                            <option value="2">2 Zones</option>
+                            <option value="3">3 Zones</option>
+                            <option value="4">4+ Zones</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="peak">Peak Hour Rate ($/hr)</label>
+                        <input type="text" id="peak" placeholder="3.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="offpeak">Off-Peak Rate ($/hr)</label>
+                        <input type="text" id="offpeak" placeholder="1.50">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="features">Available Features (Comma separated)</label>
+                        <textarea id="features" placeholder="CCTV, EV Charging, Security, Valet"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="save-btn">Save Location</button>
+                    <button type="button" class="cancel-btn" onclick="window.location.href='index.html'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('addLocationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('locName').value;
+            
+            // Show a professional confirmation
+            alert("Success! " + name + " has been added to the system.");
+            
+            // Redirect back to Admin dashboard locations section
+            window.location.href = 'index.html';
+        });
+    </script>
+
+</body>
+</html>

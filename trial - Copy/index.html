@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Driver Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">🅿️</span>
+                <span>SmartPark</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#reserve" class="nav-link">Reserve</a></li>
+                <li><a href="#history" class="nav-link">History</a></li>
+                <li><a href="#chat" class="nav-link">Messages</a></li>
+                <li><a href="#profile" class="nav-link">Profile</a></li>
+            </ul>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <header class="dashboard-header">
+                <h1>Welcome, Alex Johnson</h1>
+                <p class="subtitle">Your parking companion</p>
+            </header>
+
+            <!-- Active Reservations -->
+            <div class="card-grid">
+                <div class="card active-reservation">
+                    <div class="card-header">
+                        <h2>Active Reservation</h2>
+                        <span class="badge active">Active</span>
+                    </div>
+                    <div class="reservation-info">
+                        <p class="location"><span class="icon">📍</span>Downtown Parking Hub</p>
+                        <p class="space">Space <strong>A-124</strong></p>
+                        <p class="time"><span class="icon">⏱️</span>Time Left: <strong>2h 15m</strong></p>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary">Check Out</button>
+                        <button class="btn btn-secondary">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card stats-card">
+                    <h3>This Month</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <p class="stat-value">12</p>
+                            <p class="stat-label">Reservations</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-value">$48.50</p>
+                            <p class="stat-label">Spent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balance Card -->
+                <div class="card balance-card">
+                    <h3>Wallet Balance</h3>
+                    <p class="balance-amount">$125.75</p>
+                    <button class="btn btn-secondary">Add Funds</button>
+                </div>
+            </div>
+
+            <!-- Nearby Parking -->
+            <div class="nearby-section">
+                <h2>Nearby Parking Locations</h2>
+                <div class="location-grid">
+                    <div class="location-card">
+                        <div class="location-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                        <div class="location-info">
+                            <h4>Downtown Hub</h4>
+                            <p class="availability">
+                                <span class="available">45/100</span> spaces available
+                            </p>
+                            <p class="price">$2.50/hour</p>
+                            <button class="btn btn-primary-sm">Reserve</button>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                        <div class="location-info">
+                            <h4>Central Station</h4>
+                            <p class="availability">
+                                <span class="available">12/50</span> spaces available
+                            </p>
+                            <p class="price">$3.00/hour</p>
+                            <button class="btn btn-primary-sm">Reserve</button>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        <div class="location-info">
+                            <h4>Mall Parking</h4>
+                            <p class="availability">
+                                <span class="low">2/150</span> spaces available
+                            </p>
+                            <p class="price">$1.50/hour</p>
+                            <button class="btn btn-primary-sm">Reserve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reserve Section -->
+    <section id="reserve" class="reserve-section hidden">
+        <div class="container">
+            <h1>Reserve Parking Space</h1>
+            
+            <div class="reserve-grid">
+                <div class="reserve-form card">
+                    <h2>Select Location & Time</h2>
+                    
+                    <form>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <select>
+                                <option>Downtown Hub - $2.50/h</option>
+                                <option>Central Station - $3.00/h</option>
+                                <option>Mall Parking - $1.50/h</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" value="2025-11-28">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Check-in Time</label>
+                                <input type="time" value="14:00">
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (hours)</label>
+                                <select>
+                                    <option value="1">1 hour</option>
+                                    <option value="2" selected>2 hours</option>
+                                    <option value="4">4 hours</option>
+                                    <option value="8">8 hours</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="price-summary">
+                            <p><span>Duration:</span> <strong>2 hours</strong></p>
+                            <p><span>Rate:</span> <strong>$2.50/hour</strong></p>
+                            <p class="total"><span>Total:</span> <strong>$5.00</strong></p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Proceed to Checkout</button>
+                    </form>
+                </div>
+
+                <div class="space-selector card">
+                    <h2>Select Parking Space</h2>
+                    <div class="parking-grid">
+                        <div class="space available" title="Available">A1</div>
+                        <div class="space available" title="Available">A2</div>
+                        <div class="space occupied" title="Occupied">A3</div>
+                        <div class="space available" title="Available">A4</div>
+                        <div class="space available" title="Available">B1</div>
+                        <div class="space occupied" title="Occupied">B2</div>
+                        <div class="space available" title="Available">B3</div>
+                        <div class="space available" title="Available">B4</div>
+                        <div class="space selected" title="Selected">C1</div>
+                        <div class="space available" title="Available">C2</div>
+                        <div class="space available" title="Available">C3</div>
+                        <div class="space occupied" title="Occupied">C4</div>
+                    </div>
+                    <div class="legend">
+                        <span><span class="space-indicator available"></span> Available</span>
+                        <span><span class="space-indicator occupied"></span> Occupied</span>
+                        <span><span class="space-indicator selected"></span> Selected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="history-section hidden">
+        <div class="container">
+            <h1>Parking History</h1>
+            
+            <div class="filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Completed</button>
+                <button class="filter-btn">Cancelled</button>
+                <button class="filter-btn">Pending</button>
+            </div>
+
+            <div class="history-list">
+                <div class="history-item">
+                    <div class="history-date">
+                        <p class="date">Nov 28</p>
+                        <p class="day">Today</p>
+                    </div>
+                    <div class="history-details">
+                        <h3>Downtown Hub - Space A-124</h3>
+                        <p class="time">2:00 PM - 4:15 PM (2h 15m)</p>
+                        <p class="status completed">✓ Completed</p>
+                    </div>
+                    <div class="history-amount">
+                        <p class="price">-$5.63</p>
+                        <button class="btn-receipt">Receipt</button>
+                    </div>
+                </div>
+
+                <div class="history-item">
+                    <div class="history-date">
+                        <p class="date">Nov 27</p>
+                        <p class="day">Yesterday</p>
+                    </div>
+                    <div class="history-details">
+                        <h3>Mall Parking - Space B-56</h3>
+                        <p class="time">10:30 AM - 1:00 PM (2h 30m)</p>
+                        <p class="status completed">✓ Completed</p>
+                    </div>
+                    <div class="history-amount">
+                        <p class="price">-$3.75</p>
+                        <button class="btn-receipt">Receipt</button>
+                    </div>
+                </div>
+
+                <div class="history-item">
+                    <div class="history-date">
+                        <p class="date">Nov 26</p>
+                        <p class="day">2 days ago</p>
+                    </div>
+                    <div class="history-details">
+                        <h3>Central Station - Space C-89</h3>
+                        <p class="time">5:00 PM - 6:30 PM (1h 30m)</p>
+                        <p class="status cancelled">✕ Cancelled</p>
+                    </div>
+                    <div class="history-amount">
+                        <p class="price">Refunded</p>
+                        <button class="btn-receipt">Details</button>
+                    </div>
+                </div>
+
+                <div class="history-item">
+                    <div class="history-date">
+                        <p class="date">Nov 25</p>
+                        <p class="day">3 days ago</p>
+                    </div>
+                    <div class="history-details">
+                        <h3>Downtown Hub - Space D-201</h3>
+                        <p class="time">1:00 PM - 3:45 PM (2h 45m)</p>
+                        <p class="status completed">✓ Completed</p>
+                    </div>
+                    <div class="history-amount">
+                        <p class="price">-$6.88</p>
+                        <button class="btn-receipt">Receipt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="chat-section hidden">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <h2>Messages</h2>
+                    <div class="chat-list">
+                        <div class="chat-item active">
+                            <div class="avatar">PM</div>
+                            <div class="chat-info">
+                                <p class="chat-name">Downtown Hub Manager</p>
+                                <p class="chat-preview">Your reservation is confirmed...</p>
+                            </div>
+                        </div>
+                        <div class="chat-item">
+                            <div class="avatar">CS</div>
+                            <div class="chat-info">
+                                <p class="chat-name">Central Station</p>
+                                <p class="chat-preview">Space A-45 is now available</p>
+                            </div>
+                        </div>
+                        <div class="chat-item">
+                            <div class="avatar">SP</div>
+                            <div class="chat-info">
+                                <p class="chat-name">Support Team</p>
+                                <p class="chat-preview">Thanks for using SmartPark!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <h2>Downtown Hub Manager</h2>
+                        <p>Usually replies in minutes</p>
+                    </div>
+
+                    <div class="messages">
+                        <div class="message received">
+                            <p>Hi Alex! Your reservation is confirmed for space A-124</p>
+                            <span class="time">10:30 AM</span>
+                        </div>
+                        <div class="message received">
+                            <p>Check-in code: 4829. Please show this at the gate.</p>
+                            <span class="time">10:31 AM</span>
+                        </div>
+                        <div class="message sent">
+                            <p>Thanks! I'm on my way now</p>
+                            <span class="time">10:32 AM</span>
+                        </div>
+                        <div class="message received">
+                            <p>Great! See you soon 👋</p>
+                            <span class="time">10:33 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="message-input">
+                        <input type="text" placeholder="Type a message...">
+                        <button class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="profile-section hidden">
+        <div class="container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23667eea' width='100' height='100'/%3E%3Ctext x='50' y='50' font-size='60' fill='white' text-anchor='middle' dy='.3em'%3EAJ%3C/text%3E%3C/svg%3E" alt="Profile">
+                    </div>
+                    <div class="profile-info">
+                        <h1>Alex Johnson</h1>
+                        <p class="member-since">Member since March 2024</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="profile-section-card">
+                        <h3>Account Information</h3>
+                        <div class="info-row">
+                            <span>Email:</span>
+                            <strong>alex.johnson@email.com</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Phone:</span>
+                            <strong>+1 (555) 123-4567</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Vehicle:</span>
+                            <strong>Blue Toyota Camry (ABC 1234)</strong>
+                        </div>
+                    </div>
+
+                    <div class="profile-section-card">
+                        <h3>Statistics</h3>
+                        <div class="info-row">
+                            <span>Total Reservations:</span>
+                            <strong>24</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Total Hours:</span>
+                            <strong>56 hours</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Total Spent:</span>
+                            <strong>$142.50</strong>
+                        </div>
+                    </div>
+
+                    <div class="profile-section-card">
+                        <h3>Safety & Violations</h3>
+                        <div class="info-row">
+                            <span>Rating:</span>
+                            <strong>⭐ 4.9/5</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Active Violations:</span>
+                            <strong>None</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary">Edit Profile</button>
+                    <button class="btn btn-secondary">Change Password</button>
+                    <button class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.classList.remove('hidden');
+            });
+        });
+
+        // Parking space selection
+        document.querySelectorAll('.space.available, .space.selected').forEach(space => {
+            space.addEventListener('click', () => {
+                document.querySelectorAll('.space').forEach(s => s.classList.remove('selected'));
+                space.classList.add('selected');
+            });
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Report Issue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            max-width: 800px; /* Reduced width to focus the form */
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* Header Styling (Consistent with previous pages) */
+        .header {
+            background-color: #000000; /* Black header background */
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            font-weight: 500;
+            position: relative;
+        }
+
+        /* No active link specified for this new page */
+        
+        .logout-btn {
+            background-color: #e53935; /* Red color */
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* --- Report Form Layout --- */
+        .report-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .report-card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a237e;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .report-card p.subtitle {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        /* Form Group Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input[type="text"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* File Upload Styling */
+        .file-upload-wrapper {
+            border: 2px dashed #ccc;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: #004d99;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-wrapper span {
+            display: block;
+            color: #004d99;
+            font-weight: 500;
+        }
+        
+        /* Submission Button */
+        .submit-btn {
+            background-color: #004d99;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background-color: #003366;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Smart Parking</div>
+            <nav class="nav-menu">
+                <a href="driver-dashboard.html#home">Home</a>
+                <a href="driver-dashboard.html#find-parking">Find Parking</a>
+                <a href="driver-dashboard.html#reservations">My Reservations</a>
+                <a href="driver-dashboard.html#history">History</a>
+                <a href="driver-dashboard.html#chat">Chat</a>
+                <a href="driver-dashboard.html#profile">Profile</a>
+            </nav>
+            <button class="logout-btn" onclick="window.location.href='../guest/guest-landing.html'">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="report-card">
+            <h2>Report Parking Issue</h2>
+            <p class="subtitle">Use this form to report violations, broken equipment, or safety concerns.</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="location">Location / Parking Lot Name</label>
+                    <input type="text" id="location" placeholder="e.g., Downtown Parking, Section C" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="spot">Specific Spot/Area (Optional)</label>
+                    <input type="text" id="spot" placeholder="e.g., Spot 42, Near South Entrance">
+                </div>
+
+                <div class="form-group">
+                    <label for="issue-type">Type of Issue/Violation</label>
+                    <select id="issue-type" required>
+                        <option value="" disabled selected>Select Issue Type</option>
+                        <option value="violation">Vehicle Violation (Improper Parking)</option>
+                        <option value="broken-meter">Broken Meter / Equipment</option>
+                        <option value="safety">Safety Concern (e.g., poor lighting)</option>
+                        <option value="other">Other Issue</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" placeholder="Provide details about the issue and any relevant times or dates." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Photo Evidence (Optional)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="photo-upload" accept="image/*">
+                        <span>Click to upload photo or drag and drop file(s) here.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('photo-upload');
+        const fileWrapper = document.querySelector('.file-upload-wrapper');
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileWrapper.querySelector('span').textContent = `${fileInput.files.length} file(s) selected.`;
+            } else {
+                fileWrapper.querySelector('span').textContent = 'Click to upload photo or drag and drop file(s) here.';
+            }
+        });
+        
+        fileWrapper.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Optional: Alert user on submission for your presentation
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Issue reported successfully!');
+            window.location.href = 'driver-dashboard.html';
+        });
+    </script>
+
+</body>
+</html>

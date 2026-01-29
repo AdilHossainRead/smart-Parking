@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Driver</title>
+    <link rel="stylesheet" href="driver-styles.css">
+    <style>
+        /* This is only to place the button in the upper right as you requested */
+        .welcome-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .report-issue-btn {
+            background-color: #f59e0b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="driver-layout">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">Smart Parking</div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#find-parking" class="nav-link" data-page="find-parking">Find Parking</a></li>
+                    <li><a href="#reservations" class="nav-link" data-page="reservations">My Reservations</a></li>
+                    <li><a href="#history" class="nav-link" data-page="history">History</a></li>
+                    <li><a href="#chat" class="nav-link" data-page="chat">Chat</a></li>
+                    <li><a href="#profile" class="nav-link" data-page="profile">Profile</a></li>
+                </ul>
+                <button class="logout-btn" onclick="window.location.href='../guest/guest-landing.html'">Logout</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section id="home" class="page active">
+                <div class="page-container">
+                    <div class="welcome-header-flex">
+                        <div class="welcome-section">
+                            <h1>Welcome Back, Mike</h1>
+                            <p>Find and reserve your perfect parking spot</p>
+                        </div>
+                        <button class="report-issue-btn" onclick="window.location.href='demo.html'">Report Issue</button>
+                    </div>
+
+                    <section class="quick-actions">
+                        <div class="action-card">
+                            <span class="action-icon">🅿️</span>
+                            <h3>Active Reservation</h3>
+                            <p class="status-badge">Downtown Parking - Slot A-15</p>
+                            <button class="btn btn-secondary">View Details</button>
+                        </div>
+
+                        <div class="action-card">
+                            <span class="action-icon">💰</span>
+                            <h3>Wallet Balance</h3>
+                            <p class="wallet-amount">$45.50</p>
+                            <button class="btn btn-secondary">Add Funds</button>
+                        </div>
+
+                        <div class="action-card">
+                            <span class="action-icon">📊</span>
+                            <h3>Statistics</h3>
+                            <p>28 reservations this month</p>
+                            <button class="btn btn-secondary">View Stats</button>
+                        </div>
+                    </section>
+
+                    <section class="nearby-section">
+                        <h2>Nearby Parking Locations</h2>
+                        <div class="location-cards">
+                            <div class="location-card">
+                                <div class="location-header">
+                                    <h3>Downtown Parking</h3>
+                                    <span class="distance">0.5 km away</span>
+                                </div>
+                                <div class="location-details">
+                                    <p>📍 123 Main Street</p>
+                                    <p>⭐ Rating: 4.8/5</p>
+                                    <p>💵 From $1.50/hr</p>
+                                    <p>🅿️ 145 spaces available</p>
+                                </div>
+                                <button class="btn btn-primary">Reserve Now</button>
+                            </div>
+
+                            <div class="location-card">
+                                <div class="location-header">
+                                    <h3>North Mall Parking</h3>
+                                    <span class="distance">1.2 km away</span>
+                                </div>
+                                <div class="location-details">
+                                    <p>📍 456 Park Avenue</p>
+                                    <p>⭐ Rating: 4.5/5</p>
+                                    <p>💵 From $2.00/hr</p>
+                                    <p>🅿️ 89 spaces available</p>
+                                </div>
+                                <button class="btn btn-primary">Reserve Now</button>
+                            </div>
+
+                            <div class="location-card">
+                                <div class="location-header">
+                                    <h3>Airport Parking</h3>
+                                    <span class="distance">5.8 km away</span>
+                                </div>
+                                <div class="location-details">
+                                    <p>📍 Highway 101 Terminal A</p>
+                                    <p>⭐ Rating: 4.3/5</p>
+                                    <p>💵 From $3.00/hr</p>
+                                    <p>🅿️ 234 spaces available</p>
+                                </div>
+                                <button class="btn btn-primary">Reserve Now</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="find-parking" class="page">
+                <div class="page-container">
+                    <h1>Find Parking</h1>
+
+                    <div class="search-filters">
+                        <input type="text" class="filter-input" placeholder="Search by location...">
+                        <input type="date" class="filter-input">
+                        <div style="display: flex; align-items: center; gap: 5px;">
+        <input type="time" class="filter-input" title="Start Time">
+        <span style="color: #64748b; font-weight: bold;">to</span>
+        <input type="time" class="filter-input" title="End Time">
+    </div>
+                        <select class="filter-select">
+                            <option>All Prices</option>
+                            <option>Under $1/hr</option>
+                            <option>$1 - $2/hr</option>
+                            <option>$2 - $5/hr</option>
+                        </select>
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+
+                    <div class="locations-grid">
+                        <div class="location-result">
+                            <div class="result-header">
+                                <h3>Downtown Parking</h3>
+                                <div class="rating">⭐ 4.8 (256 reviews)</div>
+                            </div>
+                            <div class="result-details">
+                                <p><strong>Address:</strong> 123 Main Street</p>
+                                <p><strong>Available Spaces:</strong> 145 / 500</p>
+                                <p><strong>Peak Rate:</strong> $3.00/hr (6 PM - 10 PM)</p>
+                                <p><strong>Off-Peak Rate:</strong> $1.50/hr</p>
+                                <p><strong>Features:</strong> Security, CCTV, Lightning, EV Charging</p>
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="window.location.href='reservespot.html'">Reserve Spot</button>
+                        </div>
+
+                        <div class="location-result">
+                            <div class="result-header">
+                                <h3>North Mall Parking</h3>
+                                <div class="rating">⭐ 4.5 (189 reviews)</div>
+                            </div>
+                            <div class="result-details">
+                                <p><strong>Address:</strong> 456 Park Avenue</p>
+                                <p><strong>Available Spaces:</strong> 89 / 300</p>
+                                <p><strong>Peak Rate:</strong> $2.50/hr (5 PM - 9 PM)</p>
+                                <p><strong>Off-Peak Rate:</strong> $2.00/hr</p>
+                                <p><strong>Features:</strong> Covered, Security, WiFi</p>
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="window.location.href='reservespot.html'">Reserve Spot</button>
+                        </div>
+
+                        <div class="location-result">
+                            <div class="result-header">
+                                <h3>Airport Parking</h3>
+                                <div class="rating">⭐ 4.3 (143 reviews)</div>
+                            </div>
+                            <div class="result-details">
+                                <p><strong>Address:</strong> Highway 101 Terminal A</p>
+                                <p><strong>Available Spaces:</strong> 234 / 1000</p>
+                                <p><strong>24-Hour Rate:</strong> $3.00/hr</p>
+                                <p><strong>Monthly Rate:</strong> $150/month</p>
+                                <p><strong>Features:</strong> Well-lit, Covered, Valet Service, Free Shuttle</p>
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="window.location.href='reservespot.html'">Reserve Spot</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reservations" class="page">
+                <div class="page-container">
+                    <h1>My Reservations</h1>
+
+                    <div class="reservation-tabs">
+                        <button class="tab-btn active" data-filter="active">Active</button>
+                        <button class="tab-btn" data-filter="upcoming">Upcoming</button>
+                        <button class="tab-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div class="reservations-list">
+                        <div class="reservation-item">
+                            <div class="res-header">
+                                <h3>Downtown Parking - Slot A-15</h3>
+                                <span class="res-badge active-badge">Active Now</span>
+                            </div>
+                            <div class="res-details">
+                                <p><strong>Date:</strong> November 28, 2024</p>
+                                <p><strong>Time:</strong> 9:00 AM - 12:00 PM</p>
+                                <p><strong>Duration:</strong> 3 hours</p>
+                                <p><strong>Cost:</strong> $9.00</p>
+                                <p><strong>Vehicle:</strong> Honda Civic - ABC-1234</p>
+                            </div>
+                            <div class="res-actions">
+                                <button class="btn btn-secondary">Extend Time</button>
+                                <button class="btn btn-warning" onclick="window.location.href='otp.html'">Check-out Now</button>
+                            </div>
+                        </div>
+
+                        <div class="reservation-item">
+                            <div class="res-header">
+                                <h3>North Mall Parking - Slot B-22</h3>
+                                <span class="res-badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="res-details">
+                                <p><strong>Date:</strong> November 28, 2024</p>
+                                <p><strong>Time:</strong> 2:00 PM - 5:00 PM</p>
+                                <p><strong>Duration:</strong> 3 hours</p>
+                                <p><strong>Cost:</strong> $6.00</p>
+                                <p><strong>Vehicle:</strong> Honda Civic - ABC-1234</p>
+                            </div>
+                            <div class="res-actions">
+                                <button class="btn btn-secondary">Modify</button>
+                                <button class="btn btn-danger">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history" class="page">
+                <div class="page-container">
+                    <h1>Parking History</h1>
+
+                    <div class="history-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Reservations</span>
+                            <span class="stat-value">28</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Hours</span>
+                            <span class="stat-value">72</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Spent</span>
+                            <span class="stat-value">$198.50</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Violations</span>
+                            <span class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-left">
+                                <h4>Downtown Parking</h4>
+                                <p>Nov 27, 2024 • 3 hours</p>
+                            </div>
+                            <div class="history-right">
+                                <p class="history-cost">$9.00</p>
+                                <button class="history-btn">Download Receipt</button>
+                            </div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-left">
+                                <h4>North Mall Parking</h4>
+                                <p>Nov 26, 2024 • 2 hours</p>
+                            </div>
+                            <div class="history-right">
+                                <p class="history-cost">$4.00</p>
+                                <button class="history-btn">Download Receipt</button>
+                            </div>
+                        </div>
+
+                        <div class="history-item">
+                            <div class="history-left">
+                                <h4>Airport Parking</h4>
+                                <p>Nov 25, 2024 • 8 hours</p>
+                            </div>
+                            <div class="history-right">
+                                <p class="history-cost">$24.00</p>
+                                <button class="history-btn">Download Receipt</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="chat" class="page">
+                <div class="page-container">
+                    <h1>Chat with Managers</h1>
+
+                    <div class="chat-system">
+                        <div class="chat-list">
+                            <div class="chat-preview active">
+                                <img src="https://via.placeholder.com/40" alt="Manager">
+                                <div class="chat-preview-info">
+                                    <p class="chat-preview-name">John - Downtown Parking</p>
+                                    <p class="chat-preview-msg">Need help with your spot?</p>
+                                </div>
+                                <span class="chat-time">2 min</span>
+                            </div>
+                            <div class="chat-preview">
+                                <img src="https://via.placeholder.com/40" alt="Manager">
+                                <div class="chat-preview-info">
+                                    <p class="chat-preview-name">Sarah - North Mall Parking</p>
+                                    <p class="chat-preview-msg">Your reservation is confirmed</p>
+                                </div>
+                                <span class="chat-time">1 hour</span>
+                            </div>
+                        </div>
+
+                        <div class="chat-box">
+                            <div class="chat-conversation">
+                                <div class="message received">
+                                    <p>Hi Mike! Need help with your parking spot?</p>
+                                    <span>10:30 AM</span>
+                                </div>
+                                <div class="message sent">
+                                    <p>Yes, I'm having trouble finding Zone A</p>
+                                    <span>10:31 AM</span>
+                                </div>
+                                <div class="message received">
+                                    <p>No problem! Zone A is on the left side of the building, follow the green signs</p>
+                                    <span>10:32 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-area">
+                                <input type="text" placeholder="Type your message...">
+                                <button class="send-btn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profile" class="page">
+                <div class="page-container">
+                    <h1>My Profile</h1>
+
+                    <div class="profile-grid">
+                        <div class="profile-section">
+                            <h2>Personal Information</h2>
+                            <form class="profile-form">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" value="Mike Johnson" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" value="mike@email.com" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" value="+1 234-567-8900" readonly>
+                                </div>
+                                <button type="button" class="btn btn-secondary">Edit Profile</button>
+                            </form>
+                        </div>
+
+                        <div class="profile-section">
+                            <h2>Vehicle Information</h2>
+                            <div class="vehicle-card">
+                                <p><strong>Vehicle:</strong> Honda Civic</p>
+                                <p><strong>Color:</strong> Silver</p>
+                                <p><strong>License Plate:</strong> ABC-1234</p>
+                                <p><strong>Year:</strong> 2020</p>
+                                <button class="btn btn-secondary">Add Another Vehicle</button>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <h2>Payment Methods</h2>
+                            <div class="payment-card">
+                                <p><strong>Card:</strong> Visa ending in 4242</p>
+                                <p><strong>Expires:</strong> 12/25</p>
+                                <button class="btn btn-secondary">Update</button>
+                            </div>
+                        </div>
+
+                        <div class="profile-section">
+                            <h2>Account Settings</h2>
+                            <div class="settings-list">
+                                <div class="setting-item">
+                                    <span>Email Notifications</span>
+                                    <input type="checkbox" checked>
+                                </div>
+                                <div class="setting-item">
+                                    <span>SMS Alerts</span>
+                                    <input type="checkbox">
+                                </div>
+                                <div class="setting-item">
+                                    <span>Dark Mode</span>
+                                    <input type="checkbox">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="driver-script.js"></script>
+</body>
+</html>

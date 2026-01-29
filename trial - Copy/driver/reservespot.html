@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Reservation Confirmed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .confirmation-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        h2 { color: #1e293b; margin-bottom: 10px; }
+        p { color: #64748b; margin-bottom: 30px; line-height: 1.5; }
+
+        /* OTP Display Box */
+        .otp-container {
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .otp-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .otp-code {
+            font-size: 48px;
+            font-weight: 700;
+            color: #4f46e5;
+            letter-spacing: 8px;
+        }
+
+        .info-grid {
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .btn-done {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-done:hover { background-color: #4338ca; }
+    </style>
+</head>
+<body>
+
+    <div class="confirmation-card">
+        <div class="success-icon">✔</div>
+        <h2>Reservation Confirmed!</h2>
+        <p>Your spot has been secured. Please show the OTP below to the parking manager upon arrival.</p>
+
+        <div class="otp-container">
+            <span class="otp-label">Your Check-in OTP</span>
+            <div class="otp-code" id="displayOTP">8421</div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-row"><span>Location:</span><strong>Downtown Parking</strong></div>
+            <div class="info-row"><span>Spot:</span><strong>Slot A-15</strong></div>
+            <div class="info-row"><span>Time:</span><strong>9:00 AM - 12:00 PM</strong></div>
+        </div>
+
+        <button class="btn-done" onclick="window.location.href='driver-dashboard.html'">Go to Dashboard</button>
+    </div>
+
+    <script>
+        // Generate a random 4-digit OTP for the demo
+        document.addEventListener('DOMContentLoaded', () => {
+            const randomOTP = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('displayOTP').textContent = randomOTP;
+        });
+    </script>
+</body>
+</html>

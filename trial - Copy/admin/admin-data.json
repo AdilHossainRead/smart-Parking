@@ -1,0 +1,93 @@
+{
+  "admin": {
+    "id": "admin_001",
+    "name": "Admin User",
+    "email": "admin@smartparking.com",
+    "role": "Super Admin",
+    "avatar": "https://via.placeholder.com/40"
+  },
+  "metrics": {
+    "totalLocations": 12,
+    "activeManagers": 24,
+    "totalRevenue": 45230,
+    "totalReservations": 1280,
+    "occupancyRate": 78
+  },
+  "managers": [
+    {
+      "id": "mgr_001",
+      "name": "John Manager",
+      "email": "john@parking.com",
+      "location": "Downtown Parking",
+      "status": "Active",
+      "joined": "2024-01-15"
+    },
+    {
+      "id": "mgr_002",
+      "name": "Sarah Manager",
+      "email": "sarah@parking.com",
+      "location": "North Mall Parking",
+      "status": "Active",
+      "joined": "2024-02-20"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_001",
+      "name": "Downtown Parking",
+      "address": "123 Main St",
+      "capacity": 500,
+      "available": 145,
+      "manager": "John Manager",
+      "status": "Active"
+    },
+    {
+      "id": "loc_002",
+      "name": "North Mall Parking",
+      "address": "456 Park Ave",
+      "capacity": 300,
+      "available": 89,
+      "manager": "Sarah Manager",
+      "status": "Active"
+    }
+  ],
+  "violations": [
+    {
+      "id": "vio_001",
+      "category": "Illegal Parking",
+      "description": "Parking in restricted area",
+      "fine": 50,
+      "totalReported": 124
+    },
+    {
+      "id": "vio_002",
+      "category": "Expired Meter",
+      "description": "Parking meter expired",
+      "fine": 35,
+      "totalReported": 89
+    }
+  ],
+  "recentActivity": [
+    {
+      "id": "act_001",
+      "type": "approval",
+      "title": "Manager Approved",
+      "description": "John Manager added to Downtown Parking",
+      "timestamp": "2 hours ago"
+    },
+    {
+      "id": "act_002",
+      "type": "pricing",
+      "title": "Pricing Updated",
+      "description": "Peak hour rate changed to $3/hr",
+      "timestamp": "4 hours ago"
+    },
+    {
+      "id": "act_003",
+      "type": "violation",
+      "title": "Violation Reported",
+      "description": "Illegal parking in Zone A",
+      "timestamp": "6 hours ago"
+    }
+  ]
+}

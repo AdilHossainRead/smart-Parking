@@ -1,0 +1,56 @@
+{
+  "manager": {
+    "id": "mgr_001",
+    "name": "John Manager",
+    "email": "john@parking.com",
+    "location": "Downtown Parking",
+    "status": "Online"
+  },
+  "stats": {
+    "availableSpaces": 145,
+    "occupiedSpaces": 328,
+    "todayRevenue": 3240,
+    "activeReservations": 23
+  },
+  "reservations": [
+    {
+      "id": "RES-2024-001",
+      "driverName": "Mike Johnson",
+      "licensePlate": "ABC-1234",
+      "reservedSlot": "A-15",
+      "timeSlot": "9:00 AM - 12:00 PM",
+      "status": "Reserved"
+    },
+    {
+      "id": "RES-2024-002",
+      "driverName": "Sarah Williams",
+      "licensePlate": "XYZ-9876",
+      "reservedSlot": "B-22",
+      "timeSlot": "2:00 PM - 5:00 PM",
+      "status": "Checked-in"
+    }
+  ],
+  "parkingSpaces": {
+    "zoneA": [
+      { "id": "A-1", "status": "available" },
+      { "id": "A-2", "status": "occupied" },
+      { "id": "A-3", "status": "available" }
+    ],
+    "zoneB": [
+      { "id": "B-1", "status": "occupied" },
+      { "id": "B-2", "status": "occupied" },
+      { "id": "B-3", "status": "available" }
+    ]
+  },
+  "violations": [
+    {
+      "id": "VIO-001",
+      "licensePlate": "ABC-1234",
+      "type": "Illegal Parking",
+      "location": "Zone C",
+      "time": "2024-11-28 10:30 AM",
+      "status": "Pending",
+      "fine": 50
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Admin Dashboard - Reports</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                Smart Parking
+                <span class="sidebar-role">Admin</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i> Managers
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-map-marker-alt"></i> Locations
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-tags"></i> Pricing Rules
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-exclamation-triangle"></i> Violations
+                </a>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-file-alt"></i> Reports
+                </a>
+            </nav>
+
+            <button class="logout-btn-admin">Logout</button>
+        </aside>
+
+        <main class="main-content-admin">
+            
+            <header class="top-navbar-admin">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                
+                <div class="user-profile-admin">
+                    <img src="avatar-placeholder.png" alt="Admin" class="user-avatar">
+                    <span class="user-name">Admin User</span>
+                </div>
+            </header>
+
+            <div class="page-container-admin">
+                <h1>Reports</h1>
+
+                <section class="reports-section">
+                    <h2>System Reports</h2>
+                    <button class="btn-primary generate-pdf-btn">Generate PDF</button>
+
+                    <div class="report-cards-grid">
+                        
+                        <div class="report-card">
+                            <h3>Reservations Report</h3>
+                            <p class="report-value primary-color">
+                                1,280 reservations <strong class="this-month">this month</strong>
+                            </p>
+                            <p class="report-description">Detailed breakdown by location and time</p>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3>Revenue Report</h3>
+                            <p class="report-value success-color">
+                                $45,230 total revenue
+                            </p>
+                            <p class="report-description">Financial performance analysis</p>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3>Occupancy Report</h3>
+                            <p class="report-value warning-color">
+                                78% average occupancy
+                            </p>
+                            <p class="report-description">Space utilization metrics</p>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

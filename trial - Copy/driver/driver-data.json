@@ -1,0 +1,50 @@
+{
+  "driver": {
+    "id": "drv_001",
+    "name": "Mike Johnson",
+    "email": "mike@email.com",
+    "phone": "+1 234-567-8900",
+    "walletBalance": 45.5
+  },
+  "vehicle": {
+    "type": "Honda Civic",
+    "color": "Silver",
+    "licensePlate": "ABC-1234",
+    "year": 2020
+  },
+  "activeReservation": {
+    "id": "RES-2024-001",
+    "location": "Downtown Parking",
+    "slot": "A-15",
+    "date": "2024-11-28",
+    "timeStart": "09:00",
+    "timeEnd": "12:00",
+    "cost": 9.0
+  },
+  "nearbyLocations": [
+    {
+      "name": "Downtown Parking",
+      "distance": "0.5 km",
+      "address": "123 Main Street",
+      "rating": 4.8,
+      "available": 145,
+      "peakRate": 3.0,
+      "offPeakRate": 1.5
+    },
+    {
+      "name": "North Mall Parking",
+      "distance": "1.2 km",
+      "address": "456 Park Avenue",
+      "rating": 4.5,
+      "available": 89,
+      "peakRate": 2.5,
+      "offPeakRate": 2.0
+    }
+  ],
+  "history": {
+    "totalReservations": 28,
+    "totalHours": 72,
+    "totalSpent": 198.5,
+    "violations": 0
+  }
+}

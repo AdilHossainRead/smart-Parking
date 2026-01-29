@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Parking Manager</title>
+    <link rel="stylesheet" href="manager-styles.css">
+</head>
+<body>
+    <div class="manager-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">Smart Parking</h2>
+                <span class="location-badge">Downtown Parking</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#reservations" class="nav-link" data-page="reservations">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Reservations</span>
+                </a>
+                <a href="#parking-spaces" class="nav-link" data-page="parking-spaces">
+                    <span class="nav-icon">🅿️</span>
+                    <span class="nav-text">Parking Spaces</span>
+                </a>
+                <a href="#checkin-checkout" class="nav-link" data-page="checkin-checkout">
+                    <span class="nav-icon">🔑</span>
+                    <span class="nav-text">Check-in/Out</span>
+                </a>
+                <a href="#violations" class="nav-link" data-page="violations">
+                    <span class="nav-icon">⚠️</span>
+                    <span class="nav-text">Violations</span>
+                </a>
+                <a href="#chat" class="nav-link" data-page="chat">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Chat</span>
+                </a>
+                <a href="#reports" class="nav-link" data-page="reports">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-text">Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="window.location.href='../guest/guest-landing.html'">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="header-right">
+                    <span class="manager-status">Status: Online</span>
+                    <div class="manager-profile">
+                        <img src="https://via.placeholder.com/40" alt="Manager" class="profile-avatar">
+                        <span class="profile-name">John Manager</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <!-- Quick Stats -->
+                <section class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">145</div>
+                        <div class="stat-label">Available Spaces</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 65%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value">328</div>
+                        <div class="stat-label">Occupied Spaces</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 35%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value">$3,240</div>
+                        <div class="stat-label">Today's Revenue</div>
+                        <div class="stat-trend positive">+12% vs yesterday</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">Active Reservations</div>
+                        <div class="stat-trend positive">Normal</div>
+                    </div>
+                </section>
+
+                <!-- Real-time Activity -->
+                <section class="realtime-section">
+                    <h2 class="section-title">Real-time Activity</h2>
+                    <div class="activity-feed">
+                        <div class="activity-log">
+                            <span class="log-icon">✅</span>
+                            <div class="log-content">
+                                <p class="log-title">Check-in Completed</p>
+                                <p class="log-desc">Space A-15 | License: ABC-1234</p>
+                                <span class="log-time">2 min ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-log">
+                            <span class="log-icon">❌</span>
+                            <div class="log-content">
+                                <p class="log-title">Check-out Completed</p>
+                                <p class="log-desc">Space B-22 | License: XYZ-9876</p>
+                                <span class="log-time">5 min ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-log">
+                            <span class="log-icon">⚠️</span>
+                            <div class="log-content">
+                                <p class="log-title">Violation Reported</p>
+                                <p class="log-desc">Illegal parking in Zone C</p>
+                                <span class="log-time">12 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Reservations Page -->
+            <div id="reservations" class="page">
+                <div class="page-header">
+                    <h2>Today's Reservations</h2>
+                    <div class="filters">
+                        <input type="text" class="filter-input" placeholder="Search by license plate...">
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Reserved</option>
+                            <option>Checked-in</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="reservations-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Reservation ID</th>
+                                <th>Driver Name</th>
+                                <th>License Plate</th>
+                                <th>Reserved Slot</th>
+                                <th>Time Slot</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#RES-2024-001</td>
+                                <td>Mike Johnson</td>
+                                <td>ABC-1234</td>
+                                <td>A-15</td>
+                                <td>9:00 AM - 12:00 PM</td>
+                                <td><span class="badge badge-warning">Reserved</span></td>
+                                <td>
+                                    <button class="action-btn">Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#RES-2024-002</td>
+                                <td>Sarah Williams</td>
+                                <td>XYZ-9876</td>
+                                <td>B-22</td>
+                                <td>2:00 PM - 5:00 PM</td>
+                                <td><span class="badge badge-success">Checked-in</span></td>
+                                <td>
+                                    <button class="action-btn">Check-out</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Parking Spaces Page -->
+            <div id="parking-spaces" class="page">
+                <div class="page-header">
+                    <h2>Parking Space Management</h2>
+                    <div class="space-filters">
+                        <select class="filter-select">
+                            <option>All Zones</option>
+                            <option>Zone A</option>
+                            <option>Zone B</option>
+                            <option>Zone C</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Available</option>
+                            <option>Occupied</option>
+                            <option>Blocked</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="parking-grid">
+                    <div class="parking-zone">
+                        <h3>Zone A</h3>
+                        <div class="spaces-grid">
+                            <div class="space available" data-space="A-1">
+                                <span>A-1</span>
+                                <span class="space-status">FREE</span>
+                            </div>
+                            <div class="space occupied" data-space="A-2">
+                                <span>A-2</span>
+                                <span class="space-status">OCCUPIED</span>
+                            </div>
+                            <div class="space available" data-space="A-3">
+                                <span>A-3</span>
+                                <span class="space-status">FREE</span>
+                            </div>
+                            <div class="space blocked" data-space="A-4">
+                                <span>A-4</span>
+                                <span class="space-status">BLOCKED</span>
+                            </div>
+                            <div class="space available" data-space="A-5">
+                                <span>A-5</span>
+                                <span class="space-status">FREE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="parking-zone">
+                        <h3>Zone B</h3>
+                        <div class="spaces-grid">
+                            <div class="space occupied" data-space="B-1">
+                                <span>B-1</span>
+                                <span class="space-status">OCCUPIED</span>
+                            </div>
+                            <div class="space occupied" data-space="B-2">
+                                <span>B-2</span>
+                                <span class="space-status">OCCUPIED</span>
+                            </div>
+                            <div class="space available" data-space="B-3">
+                                <span>B-3</span>
+                                <span class="space-status">FREE</span>
+                            </div>
+                            <div class="space available" data-space="B-4">
+                                <span>B-4</span>
+                                <span class="space-status">FREE</span>
+                            </div>
+                            <div class="space available" data-space="B-5">
+                                <span>B-5</span>
+                                <span class="space-status">FREE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Check-in/Check-out Page -->
+            <div id="checkin-checkout" class="page">
+                <div class="page-header">
+                    <h2>Check-in & Check-out Management</h2>
+                </div>
+
+                <div class="checkin-grid">
+                    <div class="checkin-form">
+                        <h3>Verify OTP & Check-in</h3>
+                        <form class="otp-form">
+                            <div class="form-group">
+                                <label>License Plate</label>
+                                <input type="text" placeholder="ABC-1234">
+                            </div>
+                            <div class="form-group">
+                                <label>Parking Space</label>
+                                <input type="text" placeholder="A-15">
+                            </div>
+                            <div class="form-group">
+                                <label>OTP Code (4 digits)</label>
+                                <input type="text" placeholder="0000" maxlength="4">
+                            </div>
+                            <button type="submit" class="btn btn-success">Verify & Check-in</button>
+                        </form>
+                    </div>
+
+                    <div class="checkin-form">
+                        <h3>Process Check-out</h3>
+                        <form class="checkout-form">
+                            <div class="form-group">
+                                <label>License Plate</label>
+                                <input type="text" placeholder="ABC-1234">
+                            </div>
+                            <div class="form-group">
+                                <label>Parking Space</label>
+                                <input type="text" placeholder="A-15">
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (hours)</label>
+                                <input type="number" placeholder="3" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Amount Due</label>
+                                <input type="text" value="$9.00" readonly>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Process Check-out</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Violations Page -->
+            <div id="violations" class="page">
+                <div class="page-header">
+                    <h2>Parking Violations</h2>
+                    <button class="btn btn-primary" onclick="window.location.href='newviolation.html'">Report New Violation</button>
+                </div>
+
+                <div class="violations-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Violation ID</th>
+                                <th>License Plate</th>
+                                <th>Violation Type</th>
+                                <th>Location</th>
+                                <th>Reported Time</th>
+                                <th>Status</th>
+                                <th>Fine</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#VIO-001</td>
+                                <td>ABC-1234</td>
+                                <td>Illegal Parking</td>
+                                <td>Zone C</td>
+                                <td>2024-11-28 10:30 AM</td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                                <td>$50</td>
+                                <td>
+                                    <button class="action-btn">Resolve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#VIO-002</td>
+                                <td>XYZ-9876</td>
+                                <td>Expired Meter</td>
+                                <td>Zone A</td>
+                                <td>2024-11-28 9:15 AM</td>
+                                <td><span class="badge badge-success">Resolved</span></td>
+                                <td>$35</td>
+                                <td>
+                                    <button class="action-btn">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Chat Page -->
+            <div id="chat" class="page">
+                <div class="page-header">
+                    <h2>Chat with Drivers</h2>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-list">
+                        <div class="chat-item active">
+                            <img src="https://via.placeholder.com/40" alt="Driver">
+                            <div class="chat-info">
+                                <p class="chat-name">Mike Johnson</p>
+                                <p class="chat-last">Thanks for the help!</p>
+                            </div>
+                            <span class="chat-time">2 min</span>
+                        </div>
+                        <div class="chat-item">
+                            <img src="https://via.placeholder.com/40" alt="Driver">
+                            <div class="chat-info">
+                                <p class="chat-name">Sarah Williams</p>
+                                <p class="chat-last">Where is parking zone B?</p>
+                            </div>
+                            <span class="chat-time">15 min</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-window">
+                        <div class="chat-messages">
+                            <div class="message received">
+                                <p>Hi, I need help finding my spot</p>
+                                <span class="msg-time">10:30 AM</span>
+                            </div>
+                            <div class="message sent">
+                                <p>Hi Mike! Your spot is A-15 on the first level</p>
+                                <span class="msg-time">10:31 AM</span>
+                            </div>
+                            <div class="message received">
+                                <p>Thanks for the help!</p>
+                                <span class="msg-time">10:32 AM</span>
+                            </div>
+                        </div>
+
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message...">
+                            <button class="send-btn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <h2>Parking Area Reports</h2>
+                    <button class="btn btn-primary">Download PDF</button>
+                </div>
+
+                <div class="reports-section">
+                    <div class="report-card">
+                        <h3>Daily Report</h3>
+                        <div class="report-stats">
+                            <div class="report-stat">
+                                <span class="label">Total Reservations</span>
+                                <span class="value">87</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="label">Revenue</span>
+                                <span class="value">$3,240</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="label">Peak Hour</span>
+                                <span class="value">6-7 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>Weekly Report</h3>
+                        <div class="report-stats">
+                            <div class="report-stat">
+                                <span class="label">Total Reservations</span>
+                                <span class="value">612</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="label">Revenue</span>
+                                <span class="value">$22,680</span>
+                            </div>
+                            <div class="report-stat">
+                                <span class="label">Avg. Occupancy</span>
+                                <span class="value">76%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="manager-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Add Violation Category</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+        }
+
+        /* Header (Matches Admin Style) */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; }
+
+        .logout-btn {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Form Card Container */
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-card h2 {
+            font-size: 22px;
+            color: #b71c1c; /* Red color for violation context */
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background-color: #b71c1c; /* Violation Red */
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover { background-color: #7f0000; }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Admin Panel</div>
+            <button class="logout-btn" onclick="window.location.href='../guest/guest-landing.html'">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <h2>Add Violation Type</h2>
+            
+            <form id="addViolationForm">
+                <div class="form-group">
+                    <label for="vioName">Violation Title</label>
+                    <input type="text" id="vioName" placeholder="e.g. Illegal Parking, Overtime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="vioFine">Fine Amount ($)</label>
+                    <input type="number" id="vioFine" placeholder="50.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity Level</label>
+                    <select id="severity">
+                        <option value="low">Low (Warning)</option>
+                        <option value="medium" selected>Medium (Standard Fine)</option>
+                        <option value="high">High (Towing Required)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Save Violation Type</button>
+                <a href="index.html" class="btn-back">Back to Dashboard</a>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('addViolationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('vioName').value;
+            const fine = document.getElementById('vioFine').value;
+            
+            // Show demo success message
+            alert("New Violation Rule Added: " + title + "\nFine Amount: $" + fine);
+            
+            // Redirect back to Admin dashboard
+            window.location.href = 'index.html';
+        });
+    </script>
+
+</body>
+</html>

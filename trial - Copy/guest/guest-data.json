@@ -1,0 +1,70 @@
+{
+  "parkingLocations": [
+    {
+      "id": "loc_001",
+      "name": "Downtown Parking",
+      "address": "123 Main Street, Downtown",
+      "capacity": 500,
+      "available": 145,
+      "rating": 4.8,
+      "reviews": 256,
+      "peakRate": 3.0,
+      "offPeakRate": 1.5,
+      "features": ["Security", "CCTV", "Lightning", "EV Charging"],
+      "featured": true
+    },
+    {
+      "id": "loc_002",
+      "name": "North Mall Parking",
+      "address": "456 Park Avenue, North District",
+      "capacity": 300,
+      "available": 89,
+      "rating": 4.5,
+      "reviews": 189,
+      "peakRate": 2.5,
+      "offPeakRate": 2.0,
+      "features": ["Covered", "Security", "WiFi", "Restaurant"],
+      "popular": true
+    },
+    {
+      "id": "loc_003",
+      "name": "Airport Parking",
+      "address": "Highway 101, Terminal A",
+      "capacity": 1000,
+      "available": 234,
+      "rating": 4.3,
+      "reviews": 143,
+      "dailyRate": 3.0,
+      "monthlyRate": 150,
+      "features": ["Well-lit", "Covered", "Valet Service", "Free Shuttle"],
+      "premium": true
+    }
+  ],
+  "pricing": {
+    "hourlyRates": {
+      "offPeak": "0.75 - 1.50",
+      "regular": "1.50 - 2.50",
+      "peak": "2.50 - 3.50",
+      "lateNight": "1.50 - 2.50"
+    },
+    "monthlyPlans": {
+      "unlimited": "199 - 299",
+      "pack50h": 75,
+      "pack100h": 140
+    }
+  },
+  "faqs": [
+    {
+      "question": "How do I book a parking space?",
+      "answer": "Simply sign up for an account, browse available locations, select your desired time slot, and complete the booking."
+    },
+    {
+      "question": "What payment methods do you accept?",
+      "answer": "We accept all major credit cards, digital wallets, and online banking transfers."
+    },
+    {
+      "question": "Can I cancel or modify my reservation?",
+      "answer": "Yes, you can modify or cancel up to 30 minutes before the reserved time."
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">Smart Parking</h2>
+                <span class="logo-subtitle">Admin</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#managers" class="nav-link" data-page="managers">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Managers</span>
+                </a>
+                <a href="#locations" class="nav-link" data-page="locations">
+                    <span class="nav-icon">📍</span>
+                    <span class="nav-text">Locations</span>
+                </a>
+                <a href="#pricing" class="nav-link" data-page="pricing">
+                    <span class="nav-icon">💰</span>
+                    <span class="nav-text">Pricing Rules</span>
+                </a>
+                <a href="#violations" class="nav-link" data-page="violations">
+                    <span class="nav-icon">⚠️</span>
+                    <span class="nav-text">Violations</span>
+                </a>
+                <a href="#reports" class="nav-link" data-page="reports">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="window.location.href='../guest/guest-landing.html'">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <input type="text" class="search-box" placeholder="Search...">
+                    <div class="admin-profile">
+                        <img src="https://via.placeholder.com/40" alt="Admin" class="profile-avatar">
+                        <span class="profile-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <!-- Key Metrics -->
+                <section class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Total Locations</span>
+                            <span class="metric-icon">📍</span>
+                        </div>
+                        <div class="metric-value">12</div>
+                        <div class="metric-change positive">+2 this month</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Active Managers</span>
+                            <span class="metric-icon">👥</span>
+                        </div>
+                        <div class="metric-value">24</div>
+                        <div class="metric-change positive">+3 this month</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Total Revenue</span>
+                            <span class="metric-icon">💰</span>
+                        </div>
+                        <div class="metric-value">$45,230</div>
+                        <div class="metric-change positive">+12% vs last month</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Total Reservations</span>
+                            <span class="metric-icon">🅿️</span>
+                        </div>
+                        <div class="metric-value">1,280</div>
+                        <div class="metric-change positive">+8% vs last month</div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-section">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Monthly Revenue</h3>
+                        <div class="chart-placeholder">
+                            <div class="chart-bar" style="height: 60%;"></div>
+                            <div class="chart-bar" style="height: 75%;"></div>
+                            <div class="chart-bar" style="height: 85%;"></div>
+                            <div class="chart-bar" style="height: 70%;"></div>
+                            <div class="chart-bar" style="height: 90%;"></div>
+                            <div class="chart-bar" style="height: 80%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3 class="chart-title">Occupancy Rate</h3>
+                        <div class="occupancy-stat">
+                            <div class="occupancy-circle">
+                                <span class="occupancy-percent">78%</span>
+                            </div>
+                            <div class="occupancy-details">
+                                <p>Average across all locations</p>
+                                <p class="occupancy-trend">Peak hours: 6-8 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="recent-activity">
+                    <h3 class="section-title">Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">✅</span>
+                            <div class="activity-content">
+                                <p class="activity-title">Manager Approved</p>
+                                <p class="activity-desc">John Manager added to Downtown Parking</p>
+                            </div>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">💰</span>
+                            <div class="activity-content">
+                                <p class="activity-title">Pricing Updated</p>
+                                <p class="activity-desc">Peak hour rate changed to $3/hr</p>
+                            </div>
+                            <span class="activity-time">4 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">⚠️</span>
+                            <div class="activity-content">
+                                <p class="activity-title">Violation Reported</p>
+                                <p class="activity-desc">Illegal parking in Zone A</p>
+                            </div>
+                            <span class="activity-time">6 hours ago</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Managers Page -->
+            <div id="managers" class="page">
+                <div class="page-header">
+                    <h2>Parking Managers</h2>
+                    <button class="btn btn-primary" onclick="window.location.href='addmanager.html'">Add Manager</button>
+                </div>
+
+                <div class="managers-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Manager</td>
+                                <td>john@parking.com</td>
+                                <td>Downtown Parking</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2024-01-15</td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Remove</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sarah Manager</td>
+                                <td>sarah@parking.com</td>
+                                <td>North Mall Parking</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2024-02-20</td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Remove</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Locations Page -->
+            <div id="locations" class="page">
+                <div class="page-header">
+                    <h2>Parking Locations</h2>
+                    <button class="btn btn-primary" onclick="window.location.href='addlocation.html'">Add Location</button>
+                </div>
+
+                <div class="locations-grid">
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>Downtown Parking</h3>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="location-info">
+                            <p><strong>Address:</strong> 123 Main St</p>
+                            <p><strong>Capacity:</strong> 500 spaces</p>
+                            <p><strong>Available:</strong> 145 spaces</p>
+                            <p><strong>Manager:</strong> John Manager</p>
+                        </div>
+                        <div class="location-actions">
+                            <button class="btn-small btn-edit">Edit</button>
+                            <button class="btn-small btn-delete">Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>North Mall Parking</h3>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="location-info">
+                            <p><strong>Address:</strong> 456 Park Ave</p>
+                            <p><strong>Capacity:</strong> 300 spaces</p>
+                            <p><strong>Available:</strong> 89 spaces</p>
+                            <p><strong>Manager:</strong> Sarah Manager</p>
+                        </div>
+                        <div class="location-actions">
+                            <button class="btn-small btn-edit">Edit</button>
+                            <button class="btn-small btn-delete">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Page -->
+            <div id="pricing" class="page">
+    <div class="page-header">
+        <h2>Dynamic Pricing Rules</h2>
+    </div>
+
+    <div class="pricing-forms">
+        
+        <div class="pricing-card">
+            <h3>Downtown Parking</h3>
+            <form class="pricing-form" onsubmit="event.preventDefault(); alert('Downtown rates saved!');">
+                <div class="form-group">
+                    <label>Off-Peak Rate ($/hour)</label>
+                    <input type="number" value="1.50" step="0.10">
+                </div>
+                <div class="form-group">
+                    <label>Peak Rate ($/hour)</label>
+                    <input type="number" value="3.00" step="0.10">
+                </div>
+                <div class="form-group">
+                    <label>Peak Hours</label>
+                    <input type="text" value="6 AM - 10 PM">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <div class="pricing-card" style="margin-top: 20px;">
+            <h3>North Mall Parking</h3>
+            <form class="pricing-form" onsubmit="event.preventDefault(); alert('North Mall rates saved!');">
+                <div class="form-group">
+                    <label>Off-Peak Rate ($/hour)</label>
+                    <input type="number" value="2.00" step="0.10">
+                </div>
+                <div class="form-group">
+                    <label>Peak Rate ($/hour)</label>
+                    <input type="number" value="4.50" step="0.10">
+                </div>
+                <div class="form-group">
+                    <label>Peak Hours</label>
+                    <input type="text" value="10 AM - 4 PM">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <div class="pricing-card" style="margin-top: 20px;">
+            <h3>Airport Parking</h3>
+            <form class="pricing-form" onsubmit="event.preventDefault(); alert('Airport rates saved!');">
+                <div class="form-group">
+                    <label>Off-Peak Rate ($/hour)</label>
+                    <input type="number" value="3.00" step="0.10">
+                </div>
+                <div class="form-group">
+                    <label>Peak Rate ($/hour)</label>
+                    <input type="number" value="6.00" step="0.10">
+                </div>
+                <div class="form-group">
+                    <label>Peak Hours</label>
+                    <input type="text" value="24 Hours">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+            <!-- Violations Page -->
+            <div id="violations" class="page">
+                <div class="page-header">
+                    <h2>Violation Categories</h2>
+                    <button class="btn btn-primary" onclick="window.location.href='violotioncategori.html'">Add Category</button>
+                </div>
+
+                <div class="violations-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Fine</th>
+                                <th>Total Reported</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Illegal Parking</td>
+                                <td>Parking in restricted area</td>
+                                <td>$50</td>
+                                <td>124</td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Expired Meter</td>
+                                <td>Parking meter expired</td>
+                                <td>$35</td>
+                                <td>89</td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <h2>System Reports</h2>
+                    <button class="btn btn-primary">Generate PDF</button>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Reservations Report</h3>
+                        <p class="report-stat">1,280 reservations this month</p>
+                        <p class="report-desc">Detailed breakdown by location and time</p>
+                    </div>
+                    <div class="report-card">
+                        <h3>Revenue Report</h3>
+                        <p class="report-stat">$45,230 total revenue</p>
+                        <p class="report-desc">Financial performance analysis</p>
+                    </div>
+                    <div class="report-card">
+                        <h3>Occupancy Report</h3>
+                        <p class="report-stat">78% average occupancy</p>
+                        <p class="report-desc">Space utilization metrics</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
